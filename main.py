@@ -2964,6 +2964,8 @@ def main():
     me = tg("getMe")
     if me:
         BOT_USERNAME = me.get("username", "trbzrefer_bot")
+    # Polling is silent while a webhook is set; clear any stale one.
+    tg("deleteWebhook", drop_pending_updates=False)
     log("info", f"bot started @{BOT_USERNAME} · admin {ADMIN_ID}")
 
     threading.Thread(target=refresh_proxies_startup, daemon=True).start()
